@@ -40,7 +40,9 @@ void init_target_properties(void)
 	if (bootloader.find("J510FN") == 0) {
                 device = (char *)"j5xnlte";
                 model = (char *)"SM-J510FN";
-                set_lte_properties();
+                android::init::property_set("telephony.lteOnCdmaDevice", "0");
+                android::init::property_set("telephony.lteOnGsmDevice", "1");
+                android::init::property_set("ro.telephony.default_network", "9");
 	}
 	else if (bootloader.find("J510F") == 0) {
 		device = (char *)"j5xlte";
